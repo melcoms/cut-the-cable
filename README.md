@@ -1,6 +1,6 @@
 # Cut the Cable
 
-Seven undersea internet cables that really broke, and what that did to the world's connections.
+Seven times that undersea internet cables really broke, and what it did to the world's connections.
 
 **[cables.melcom.dev](https://cables.melcom.dev/)**
 
