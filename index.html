@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cut the Cable</title>
+    <meta
+      name="description"
+      content="Seven undersea internet cables that really broke, and what it did to the world's connections. Can you guess who felt it?"
+    />
+    <meta name="theme-color" content="#eef3ee" />
+    <link rel="canonical" href="https://cables.melcom.dev/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cables.melcom.dev/" />
+    <meta property="og:title" content="Cut the Cable" />
+    <meta
+      property="og:description"
+      content="Seven undersea internet cables that really broke. Can you guess who felt it?"
+    />
+  </head>
+  <body>
+    <div id="globe">
+      <canvas id="map"></canvas>
+      <canvas id="top" role="img" aria-label="A globe with undersea cables"></canvas>
+      <button id="go-home" type="button">Cut the Cable</button>
+    </div>
+    <div id="side">
+      <main id="panel"></main>
+      <footer>
+        <details>
+          <summary>Where this comes from</summary>
+          <p>
+            The times were measured by <a href="https://atlas.ripe.net/">RIPE Atlas</a>, a network
+            of machines that time each other every four minutes. Each line on the globe joins two of
+            them. Nobody outside the networks knows which cables a connection really uses, so the
+            lines are straight, and a slower one is only known to have slowed down when the cable
+            broke.
+          </p>
+          <p>
+            The cables are drawn by hand from the places where they come ashore. The land is from
+            <a href="https://www.naturalearthdata.com/">Natural Earth</a>.
+          </p>
+        </details>
+        <p>
+          See <a href="https://github.com/melcoms/cut-the-cable">the code</a>, or more from
+          <a href="https://melcomsmit.com/">Melcom Smit</a>.
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,294 @@
+@font-face {
+  font-family: "Big Shoulders";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/big-shoulders.woff2") format("woff2");
+}
+@font-face {
+  font-family: Barlow;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/barlow-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: Barlow;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/barlow-600.woff2") format("woff2");
+}
+
+:root {
+  --paper: #eef3ee;
+  --card: #fbfcf8;
+  --ink: #10243e;
+  --soft: #51627a;
+  --line: #cdd9d5;
+  --same: #0b6e80;
+  --break: #d8371a;
+  --display: "Big Shoulders", Impact, sans-serif;
+  color-scheme: light;
+  font:
+    17px/1.5 Barlow,
+    system-ui,
+    sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 3px solid var(--break);
+  outline-offset: 2px;
+}
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28rem;
+  margin: 0;
+}
+
+/* The globe */
+#globe {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: hidden;
+}
+#globe canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#go-home {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  padding: 0.25rem 0;
+  font: 800 1.35rem/1 var(--display);
+  text-transform: uppercase;
+}
+
+/* The panel */
+#side {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 2rem 2rem 1.5rem 1rem;
+}
+main {
+  display: grid;
+  flex: 1;
+  gap: 1rem;
+  align-content: center;
+  justify-items: start;
+}
+main > ul {
+  width: 100%;
+}
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 850;
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(4rem, 9vw, 6.2rem);
+}
+h2 {
+  font-size: 2.9rem;
+}
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.kicker {
+  color: var(--soft);
+  font-weight: 600;
+}
+.question {
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+.note,
+footer {
+  color: var(--soft);
+  font-size: 0.93rem;
+}
+.cables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.cables span {
+  padding: 0.15rem 0.6rem;
+  border-radius: 0.25rem;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+
+/* Buttons */
+.next,
+.cut {
+  min-height: 3.2rem;
+  padding: 0.6rem 1.6rem;
+  border-radius: 0.4rem;
+  background: var(--ink);
+  color: var(--card);
+  font: 800 1.35rem/1 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.cut {
+  background: var(--break);
+}
+.quiet {
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.4rem;
+  background: var(--card);
+  font-weight: 600;
+}
+.actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* Connections */
+.connections {
+  display: grid;
+  gap: 0.4rem;
+}
+.connection {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 1rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  overflow: hidden;
+  border-radius: 0.4rem;
+  background: var(--card);
+  text-align: left;
+}
+.connection b {
+  font-variant-numeric: tabular-nums;
+}
+.connection[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--card);
+}
+.connection small {
+  color: var(--soft);
+  font-size: 0.88rem;
+}
+.connection .call {
+  text-align: right;
+}
+.connection[data-state="right"] .call::before {
+  content: "✓ ";
+}
+.connection[data-state="wrong"] .call {
+  color: var(--break);
+}
+.connection.picked span::after {
+  content: " · your pick";
+  color: var(--soft);
+  font-size: 0.88rem;
+}
+.bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 0.25rem;
+  transition: width 0.25s ease-out;
+}
+
+/* The replay */
+.clock {
+  font: 800 2.6rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.news {
+  font-size: 1.12rem;
+}
+
+/* Afterwards */
+.wider b {
+  font-weight: 600;
+}
+.sources {
+  display: grid;
+  gap: 0.2rem;
+  color: var(--soft);
+  font-size: 0.93rem;
+}
+
+footer {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 2rem;
+}
+summary {
+  cursor: pointer;
+}
+details p {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 860px) {
+  /* Not a grid, because the globe could only stick within its own row. */
+  body {
+    display: block;
+  }
+  #globe {
+    z-index: 1;
+    height: 42dvh;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+  #side {
+    min-height: 58dvh;
+    padding: 1.25rem 1.1rem 1.5rem;
+  }
+  main {
+    align-content: start;
+    /* Keeps the top of a new page clear of the globe. */
+    scroll-margin-top: calc(42dvh + 1rem);
+  }
+  h2 {
+    font-size: 2.4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

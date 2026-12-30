@@ -1,0 +1,8 @@
+{
+  "name": "cut-the-cable",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "cables.melcom.dev", "custom_domain": true }],
+  "workers_dev": false,
+  // Only files. The measurements are part of the site.
+  "assets": { "directory": "./dist" },
+}
